@@ -2,6 +2,8 @@
 
 Purpose: see `docs/START_HERE.md`. This repo is a GitHub template; each game idea gets its own repo created from it.
 
+This repo's game is Pinball People. Before working on it, read `docs/GAME_DESIGN.md` for the design and `GLOSSARY.md` for the vocabulary.
+
 ## Workflow when given a game idea
 
 1. Create a feature branch (e.g. `feat/<game-name>`). **Never push to `main`** (also denied in `.claude/settings.json`).
