@@ -3,6 +3,7 @@ import { BACKGROUND_COLOR, GAME_HEIGHT, GAME_WIDTH } from './config';
 import { Boot } from './scenes/Boot';
 import { Preload } from './scenes/Preload';
 import { Game as MainGame } from './scenes/Game';
+import { Downtime } from './scenes/Downtime';
 
 const config: Types.Core.GameConfig = {
     type: AUTO,
@@ -20,7 +21,8 @@ const config: Types.Core.GameConfig = {
     scene: [
         Boot,
         Preload,
-        MainGame
+        MainGame,
+        Downtime
     ]
 };
 
