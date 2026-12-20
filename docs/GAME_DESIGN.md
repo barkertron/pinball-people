@@ -22,7 +22,7 @@ Contestants cannot die or be lost for good. Neglect makes them worse to play (sl
 
 It should be enjoyable pinball in its own right, with a person as the ball.
 
-- The whole Table fits on one portrait screen, with no camera scrolling.
+- The whole Table fits on one portrait screen, with no camera scrolling. It fills the screen, stretching to the phone's height.
 - Holding the left or right half of the screen raises that flipper. Pull down and release to launch. No nudge or tilt yet.
 - The Contestant is a round, ball-like core that does all the colliding, with limbs that trail for show. This keeps shots aimable; impacts and limp poses sell the ragdoll. The prototype has to confirm it feels right.
 
@@ -63,7 +63,7 @@ One Table, Dave as the only Contestant, and one simple Downtime screen. It tests
 
 **Table**: two flippers, a launcher, three bumpers, a pair of slingshots, a bank of three drop targets and one ramp or loop. No theme art yet.
 
-**Dave**: beer is his favourite thing, and he has a few one-line quips for big hits and Drains.
+**Dave**: beer is his favourite thing, and during a Game he says just one line, at the final Drain. More chatter than that is annoying.
 
 **Rules**:
 

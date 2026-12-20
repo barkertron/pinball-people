@@ -1,4 +1,6 @@
-// Layout of the first Table, in logical pixels (720x1280). Pure data: no Phaser.
+// Layout of the first Table, in logical pixels, 720 wide. Its height follows the
+// screen (1280 to 1600): the top stays put, the flippers stay near the bottom and
+// the middle stretches. Pure data: no Phaser.
 
 export interface Point { x: number; y: number }
 
@@ -11,10 +13,23 @@ export interface Wall
     oneWay?: Point;
 }
 
+export interface Sling { points: [Point, Point, Point] }   // [top, corner, bottom]
+
 export const BALL_RADIUS = 18;
 export const GRAVITY = 1500;
+export const RAMP_MIN_SPEED = 250;               // upward speed needed to climb
+export const RAMP_EXIT_SPEED = 250;
+export const FLIPPER_BASE_RADIUS = 14;
+export const FLIPPER_TIP_RADIUS = 9;
+export const BASE_HEIGHT = 1280;
+
+const LEFT = 10;
+const LANE = 646;                                // launch lane divider
+const RIGHT = 710;
+const CENTRE = (LEFT + LANE) / 2;                // of the playfield
 
 const p = (x: number, y: number): Point => ({ x, y });
+const mirror = (q: Point) => p(2 * CENTRE - q.x, q.y);
 
 // Elliptical dome over the top of the Table.
 function dome (): Wall[]
@@ -23,52 +38,85 @@ function dome (): Wall[]
     const steps = 28;
     const at = (i: number) => {
         const t = Math.PI + (Math.PI * i) / steps;
-        return p(360 + 330 * Math.cos(t), 380 + 240 * Math.sin(t));
+        return p(360 + 350 * Math.cos(t), 340 + 250 * Math.sin(t));
     };
     for (let i = 0; i < steps; i++) walls.push({ a: at(i), b: at(i + 1) });
     return walls;
 }
 
-export const WALLS: Wall[] = [
-    ...dome(),
-    { a: p(30, 380), b: p(30, 960) },           // left side
-    { a: p(690, 380), b: p(690, 1180) },        // right side
-    { a: p(630, 440), b: p(630, 1180) },        // launch lane divider
-    { a: p(630, 1180), b: p(690, 1180) },       // plunger
-    { a: p(30, 960), b: p(182, 1098) },         // left inlane floor
-    { a: p(630, 960), b: p(478, 1098) },        // right inlane floor
-    // Stops the Contestant falling back into the launch lane.
-    { a: p(630, 440), b: p(690, 390), oneWay: p(-0.64, -0.77) }
-];
+// Where a floor from `from` meets the top of the left flipper's pivot without
+// leaving a lip for the Contestant to wedge against.
+function tangent (from: Point, pivot: Point, radius: number): Point
+{
+    const dx = pivot.x - from.x;
+    const dy = pivot.y - from.y;
+    const d = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx) - Math.asin(radius / d);
+    const length = Math.sqrt(d * d - radius * radius);
+    return p(from.x + length * Math.cos(angle), from.y + length * Math.sin(angle));
+}
 
-export interface Sling { points: [Point, Point, Point] }   // [top, corner, bottom]
+export function createTable (height: number)
+{
+    const extra = height - BASE_HEIGHT;
+    const middle = extra / 2;
+    const pivot = p(CENTRE - 150, height - 150);
+    const floorTop = p(LEFT, height - 310);
+    const floorEnd = tangent(floorTop, pivot, FLIPPER_BASE_RADIUS);
+    const floor = height - 60;                   // plunger
 
-export const SLINGS: Sling[] = [
-    { points: [p(95, 870), p(95, 955), p(170, 1025)] },
-    { points: [p(565, 870), p(565, 955), p(490, 1025)] }
-];
+    const walls: Wall[] = [
+        ...dome(),
+        { a: p(LEFT, 340), b: floorTop },
+        { a: p(RIGHT, 340), b: p(RIGHT, floor) },
+        { a: p(LANE, 400), b: p(LANE, floor) },
+        { a: p(LANE, floor), b: p(RIGHT, floor) },
+        { a: floorTop, b: floorEnd },                    // left inlane floor
+        { a: mirror(floorTop), b: mirror(floorEnd) },    // right inlane floor
+        // Stops the Contestant falling back into the launch lane.
+        { a: p(LANE, 400), b: p(RIGHT, 345), oneWay: p(-0.65, -0.76) }
+    ];
 
-export const BUMPERS = [
-    { x: 230, y: 390, r: 40 },
-    { x: 425, y: 390, r: 40 },
-    { x: 328, y: 515, r: 40 }
-];
+    const sling = [p(pivot.x - 100, pivot.y - 255), p(pivot.x - 100, pivot.y - 165), p(pivot.x - 28, pivot.y - 100)];
+    const slings: Sling[] = [
+        { points: [sling[0], sling[1], sling[2]] },
+        { points: [mirror(sling[0]), mirror(sling[1]), mirror(sling[2])] }
+    ];
 
-export const TARGETS: Wall[] = [620, 682, 744].map(y => ({ a: p(44, y - 24), b: p(44, y + 24) }));
+    const lift = extra / 4;
+    const bumpers = [
+        { x: 218, y: 370 + lift, r: 46 },
+        { x: 442, y: 370 + lift, r: 46 },
+        { x: 330, y: 520 + lift, r: 46 }
+    ];
 
-export const RAMP_MOUTH = { x: 545, y: 610, r: 36 };
-export const RAMP_MIN_SPEED = 250;               // upward speed needed to climb
-export const RAMP_PATH: Point[] = [
-    p(545, 610), p(590, 440), p(520, 300), p(360, 240), p(190, 290), p(90, 440), p(68, 640), p(62, 835)
-];
-export const RAMP_EXIT_SPEED = 250;
+    const targets: Wall[] = [620, 682, 744].map(y => ({ a: p(24, y + middle - 24), b: p(24, y + middle + 24) }));
 
-export const FLIPPERS = [
-    { pivot: p(190, 1110), length: 115, rest: 0.49, up: -0.52, side: 'left' as const },
-    { pivot: p(470, 1110), length: 115, rest: Math.PI - 0.49, up: Math.PI + 0.52, side: 'right' as const }
-];
-export const FLIPPER_BASE_RADIUS = 14;
-export const FLIPPER_TIP_RADIUS = 9;
+    const rampMouth = { x: 562, y: 620 + middle, r: 38 };
+    const rampPath: Point[] = [
+        p(rampMouth.x, rampMouth.y), p(608, 440 + lift), p(540, 290), p(360, 215), p(170, 265),
+        p(64, 430), p(46, 640 + middle), p(44, height - 430)
+    ];
 
-export const PLUNGER_REST: Point = p(660, 1180 - BALL_RADIUS);
-export const DRAIN_Y = 1240;
+    const flippers = [
+        { pivot, length: 125, rest: 0.49, up: -0.52, side: 'left' as const },
+        { pivot: mirror(pivot), length: 125, rest: Math.PI - 0.49, up: Math.PI + 0.52, side: 'right' as const }
+    ];
+
+    return {
+        height,
+        walls,
+        slings,
+        bumpers,
+        targets,
+        rampMouth,
+        rampPath,
+        flippers,
+        centre: CENTRE,
+        lane: LANE,
+        plungerRest: p((LANE + RIGHT) / 2, floor - BALL_RADIUS),
+        drainY: height - 30
+    };
+}
+
+export type Table = ReturnType<typeof createTable>;
