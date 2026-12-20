@@ -2,10 +2,6 @@
 
 export const DAVE = {
     name: 'Dave',
-    launch: ['Here we go again.', 'Mind the bumpers.', 'Not the face.'],
-    bigHit: ['OOF!', 'My back!', 'Was that a tooth?', 'I felt that yesterday too.'],
-    ramp: ['WHEEEE!', 'I can see my house!'],
-    bank: ['Did I do that?', 'Cha-ching.'],
     drain: ['Down the hole.', 'Tell them I was brave.', 'Ow. Floor.'],
     grumpy: ['Whatever.', 'Do your own flipping.', "I'm not in the mood."],
     beer: ["Now you're talking.", 'Cheers, boss.'],

@@ -3,6 +3,7 @@ import { DAVE, pick } from '../dave';
 import { Ragdoll } from '../ragdoll';
 import { BEER, PATCH, buyBeer, patchUp, save } from '../state';
 import { layout } from '../util/layout';
+import { GAME_HEIGHT } from '../config';
 import { playSfx } from '../util/audio';
 
 interface Result { points: number; scrip: number; record: boolean }
@@ -24,6 +25,8 @@ export class Downtime extends Scene
 
     create (result: Result)
     {
+        // Laid out for a 1280 high screen; centre it on taller ones.
+        this.cameras.main.setScroll(0, -(GAME_HEIGHT - 1280) / 2);
         const cx = layout.centerX;
         const style = { fontFamily: 'Arial Black', color: '#ffffff' };
         const text = (y: number, value: string, size: number) =>

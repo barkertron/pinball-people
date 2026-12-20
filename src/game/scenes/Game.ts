@@ -3,11 +3,9 @@ import { DAVE, pick } from '../dave';
 import { Ragdoll } from '../ragdoll';
 import { Pinball, STEP } from '../sim/pinball';
 import type { SimEvent } from '../sim/pinball';
-import {
-    BUMPERS, FLIPPERS, FLIPPER_BASE_RADIUS, FLIPPER_TIP_RADIUS, RAMP_MOUTH, RAMP_PATH, SLINGS, TARGETS, WALLS
-} from '../sim/table';
+import { FLIPPER_BASE_RADIUS, FLIPPER_TIP_RADIUS, createTable } from '../sim/table';
+import { GAME_HEIGHT } from '../config';
 import { endGame, hurt, persist, save, scoreMultiplier } from '../state';
-import { layout } from '../util/layout';
 import { playSfx } from '../util/audio';
 
 const DRAINS_PER_GAME = 3;
@@ -30,7 +28,6 @@ export class Game extends Scene
     private drains = 0;
     private accumulator = 0;
     private over = false;
-    private quipUntil = 0;
     private flashes: number[] = [];
     // Which pointer is doing what.
     private holds = new Map<number, 'left' | 'right'>();
@@ -45,14 +42,14 @@ export class Game extends Scene
 
     create ()
     {
-        this.sim = new Pinball();
+        this.sim = new Pinball(createTable(GAME_HEIGHT));
         this.ragdoll = new Ragdoll();
         this.ragdoll.reset(this.sim.x, this.sim.y);
         this.score = 0;
         this.drains = 0;
         this.accumulator = 0;
         this.over = false;
-        this.flashes = BUMPERS.map(() => 0);
+        this.flashes = this.sim.table.bumpers.map(() => 0);
         this.holds.clear();
         this.plunger = null;
         this.spaceHeld = 0;
@@ -61,12 +58,12 @@ export class Game extends Scene
         this.actors = this.add.graphics();
 
         const style = { fontFamily: 'Arial Black', color: '#ffffff' };
-        this.scoreText = this.add.text(layout.left, 24, '', { ...style, fontSize: 44 });
-        this.statusText = this.add.text(layout.right, 30, '', { ...style, fontSize: 24, align: 'right' }).setOrigin(1, 0);
-        this.quipText = this.add.text(330, 760, '', {
+        this.scoreText = this.add.text(16, 12, '', { ...style, fontSize: 44 });
+        this.statusText = this.add.text(704, 14, '', { ...style, fontSize: 24, align: 'right' }).setOrigin(1, 0);
+        this.quipText = this.add.text(this.sim.table.centre, GAME_HEIGHT * 0.6, '', {
             ...style, fontSize: 30, align: 'center', wordWrap: { width: 420 }, stroke: '#000000', strokeThickness: 6
         }).setOrigin(0.5);
-        this.hintText = this.add.text(330, 1220, '', { ...style, fontSize: 24, color: '#c2c3c7' }).setOrigin(0.5);
+        this.hintText = this.add.text(this.sim.table.centre, GAME_HEIGHT - 40, '', { ...style, fontSize: 24, color: '#c2c3c7' }).setOrigin(0.5);
 
         this.keys = this.input.keyboard!.addKeys('LEFT,RIGHT,Z,M,SPACE') as typeof this.keys;
         this.input.on('pointerdown', this.press, this);
@@ -79,17 +76,15 @@ export class Game extends Scene
             this.input.off('pointerup', this.release, this);
             this.input.off('pointerupoutside', this.release, this);
         });
-
-        this.say(pick(save.mood < 35 ? DAVE.grumpy : DAVE.launch));
     }
 
-    update (time: number, delta: number)
+    update (_time: number, delta: number)
     {
         const left = this.keys.LEFT.isDown || this.keys.Z.isDown;
         const right = this.keys.RIGHT.isDown || this.keys.M.isDown;
         const sides = [...this.holds.values()];
         this.sim.flippers.forEach((f, i) => {
-            const side = FLIPPERS[i].side;
+            const side = this.sim.table.flippers[i].side;
             f.held = sides.includes(side) || (side === 'left' ? left : right);
         });
 
@@ -109,7 +104,6 @@ export class Game extends Scene
 
         this.ragdoll.update(this.sim.x, this.sim.y, this.sim.sluggishness);
         this.flashes = this.flashes.map(f => Math.max(0, f - delta));
-        if (time > this.quipUntil) this.quipText.setText('');
 
         this.drawTable();
         this.drawActors();
@@ -169,17 +163,14 @@ export class Game extends Scene
                 break;
             case 'bank':
                 this.award(POINTS.bank, 'bank');
-                this.say(pick(DAVE.bank));
                 break;
             case 'ramp':
                 this.award(POINTS.ramp, 'ramp');
-                this.say(pick(DAVE.ramp));
                 break;
             case 'impact':
                 if (event.speed > 1400) {
                     hurt(1 + (event.speed - 1400) / 300);
                     this.cameras.main.shake(90, 0.004);
-                    if (Math.random() < 0.3) this.say(pick(DAVE.bigHit));
                     playSfx(this, 'hit');
                 }
                 break;
@@ -198,14 +189,15 @@ export class Game extends Scene
     private drain ()
     {
         this.drains++;
-        this.say(pick(DAVE.drain));
         playSfx(this, 'drain');
         persist();
 
         if (this.drains >= DRAINS_PER_GAME) {
             this.over = true;
+            // Dave's one line of the Game.
+            this.quipText.setText(`"${pick(save.mood < 35 ? DAVE.grumpy : DAVE.drain)}"`);
             const result = endGame(this.score);
-            this.time.delayedCall(1400, () => this.scene.start('Downtime', result));
+            this.time.delayedCall(2200, () => this.scene.start('Downtime', result));
         } else {
             this.time.delayedCall(900, () => {
                 this.sim.reset();
@@ -214,36 +206,31 @@ export class Game extends Scene
         }
     }
 
-    private say (line: string)
-    {
-        this.quipText.setText(`"${line}"`);
-        this.quipUntil = this.time.now + 1800;
-    }
-
     private drawTable ()
     {
         const g = this.table.clear();
+        const { walls, slings, bumpers, targets, rampMouth, rampPath } = this.sim.table;
 
-        g.lineStyle(10, 0x5f574f, 0.6).strokePoints(RAMP_PATH as PMath.Vector2[]);
-        g.lineStyle(5, 0x00e436).strokeCircle(RAMP_MOUTH.x, RAMP_MOUTH.y, RAMP_MOUTH.r);
+        g.lineStyle(10, 0x5f574f, 0.6).strokePoints(rampPath as PMath.Vector2[]);
+        g.lineStyle(5, 0x00e436).strokeCircle(rampMouth.x, rampMouth.y, rampMouth.r);
         g.fillStyle(0x00e436).fillTriangle(
-            RAMP_MOUTH.x - 14, RAMP_MOUTH.y + 8, RAMP_MOUTH.x + 14, RAMP_MOUTH.y + 8, RAMP_MOUTH.x, RAMP_MOUTH.y - 16
+            rampMouth.x - 14, rampMouth.y + 8, rampMouth.x + 14, rampMouth.y + 8, rampMouth.x, rampMouth.y - 16
         );
 
         g.lineStyle(6, 0xc2c3c7);
-        for (const w of WALLS) g.lineBetween(w.a.x, w.a.y, w.b.x, w.b.y);
+        for (const w of walls) g.lineBetween(w.a.x, w.a.y, w.b.x, w.b.y);
 
-        for (const s of SLINGS) {
+        for (const s of slings) {
             const [a, b, c] = s.points;
             g.fillStyle(0x7e2553).fillTriangle(a.x, a.y, b.x, b.y, c.x, c.y);
             g.lineStyle(6, 0xff77a8).lineBetween(a.x, a.y, c.x, c.y);
         }
 
-        TARGETS.forEach((t, i) => {
+        targets.forEach((t, i) => {
             g.lineStyle(12, 0xffa300, this.sim.targetsDown[i] ? 0.2 : 1).lineBetween(t.a.x, t.a.y, t.b.x, t.b.y);
         });
 
-        BUMPERS.forEach((b, i) => {
+        bumpers.forEach((b, i) => {
             g.fillStyle(this.flashes[i] > 0 ? 0xffec27 : 0xff004d).fillCircle(b.x, b.y, b.r);
             g.lineStyle(5, 0xffffff).strokeCircle(b.x, b.y, b.r - 10);
         });
@@ -255,7 +242,7 @@ export class Game extends Scene
 
         g.fillStyle(0xffec27);
         this.sim.flippers.forEach((f, i) => {
-            const { pivot } = FLIPPERS[i];
+            const { pivot } = this.sim.table.flippers[i];
             const tip = this.sim.flipperTip(i);
             const nx = -Math.sin(f.angle);
             const ny = Math.cos(f.angle);
@@ -272,8 +259,8 @@ export class Game extends Scene
 
         // Plunger spring, compressed by the pull.
         const pull = Math.max(this.plunger?.power ?? 0, this.spaceHeld);
-        g.fillStyle(0xab5236).fillRect(640, 1184 + pull * 40, 40, 14);
+        g.fillStyle(0xab5236).fillRect(this.sim.table.plungerRest.x - 20, GAME_HEIGHT - 56 + pull * 30, 40, 14);
 
-        if (!this.sim.drained) this.ragdoll.draw(g, this.sim.x, this.sim.y + (this.sim.onPlunger ? pull * 40 : 0), save.health);
+        if (!this.sim.drained) this.ragdoll.draw(g, this.sim.x, this.sim.y + (this.sim.onPlunger ? pull * 30 : 0), save.health);
     }
 }
