@@ -4,6 +4,7 @@ import { Boot } from './scenes/Boot';
 import { Preload } from './scenes/Preload';
 import { Game as MainGame } from './scenes/Game';
 import { Downtime } from './scenes/Downtime';
+import { Tables } from './scenes/Tables';
 
 const config: Types.Core.GameConfig = {
     type: AUTO,
@@ -21,6 +22,7 @@ const config: Types.Core.GameConfig = {
     scene: [
         Boot,
         Preload,
+        Tables,
         MainGame,
         Downtime
     ]
