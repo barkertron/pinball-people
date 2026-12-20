@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "basis": "starting_guess",
+  "about": "Placeholder design targets. None come from the published sources. min and max are inclusive; null means no limit on that side. Ratios run from 0 to 1.",
+  "patterns": {
+    "PT01": {
+      "name": "Catch the miss",
+      "targets": [
+        {
+          "metric": "missed_shot_scores_rate",
+          "description": "Missed major shots that score within 2 s",
+          "unit": "ratio",
+          "check": "simulation",
+          "min": 0.6,
+          "max": null
+        }
+      ]
+    },
+    "PT02": {
+      "name": "No return fire",
+      "targets": [
+        {
+          "metric": "target_rebound_drain_rate",
+          "description": "Target hits that drain with no flipper touch",
+          "unit": "ratio",
+          "check": "simulation",
+          "min": null,
+          "max": 0.05
+        }
+      ]
+    },
+    "PT03": {
+      "name": "Open middle",
+      "targets": [
+        {
+          "metric": "blocked_shot_rate",
+          "description": "Flipper shots that hit something before the upper third",
+          "unit": "ratio",
+          "check": "simulation",
+          "min": null,
+          "max": 0.15
+        }
+      ]
+    },
+    "PT04": {
+      "name": "Fan of shots",
+      "targets": [
+        {
+          "metric": "middle_to_edge_success_ratio",
+          "description": "Middle-shot success rate divided by edge-shot success rate",
+          "unit": "multiple",
+          "check": "playtest_log",
+          "min": 1.5,
+          "max": 2.5,
+          "note": "The sheet says \"about twice\"; the band around 2 was added here."
+        }
+      ]
+    },
+    "PT05": {
+      "name": "Smooth return",
+      "targets": [
+        {
+          "metric": "ramp_return_playable_rate",
+          "description": "Successful ramp shots that come back playable",
+          "unit": "ratio",
+          "check": "simulation",
+          "min": 0.9,
+          "max": null
+        }
+      ]
+    },
+    "PT06": {
+      "name": "Combo loop",
+      "targets": [
+        {
+          "metric": "two_shot_combos_per_game",
+          "description": "Two-shot combos per game, skilled players only",
+          "unit": "count",
+          "check": "playtest_log",
+          "min": 3,
+          "max": null
+        }
+      ]
+    },
+    "PT07": {
+      "name": "Breather",
+      "targets": [
+        {
+          "metric": "time_between_holds",
+          "description": "Time between ball holds",
+          "unit": "seconds",
+          "check": "playtest_log",
+          "min": 20,
+          "max": 40
+        }
+      ]
+    },
+    "PT08": {
+      "name": "Bumper nest",
+      "targets": [
+        {
+          "metric": "bumper_nest_dwell",
+          "description": "Time the ball stays in the nest",
+          "unit": "seconds",
+          "check": "simulation",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "metric": "bumper_exit_drain_rate",
+          "description": "Balls that drain straight from the nest exit",
+          "unit": "ratio",
+          "check": "simulation",
+          "min": null,
+          "max": 0.05
+        }
+      ]
+    },
+    "PT09": {
+      "name": "Contestable drain",
+      "targets": [
+        {
+          "metric": "uncontestable_drain_rate",
+          "description": "Drains with no flipper chance in the last 2 s",
+          "unit": "ratio",
+          "check": "simulation",
+          "min": null,
+          "max": 0.2
+        }
+      ]
+    },
+    "PT10": {
+      "name": "Earned guard",
+      "targets": [
+        {
+          "metric": "guard_earned_rate",
+          "description": "Games in which a guard is earned",
+          "unit": "ratio",
+          "check": "playtest_log",
+          "min": 0.5,
+          "max": null
+        }
+      ]
+    },
+    "PT11": {
+      "name": "Chosen risk",
+      "targets": [
+        {
+          "metric": "risk_shot_attempt_rate",
+          "description": "Players who know the danger and still attempt the shot",
+          "unit": "ratio",
+          "check": "playtest_log",
+          "min": 0.25,
+          "max": 0.6
+        }
+      ]
+    },
+    "PT12": {
+      "name": "Meaningful launch",
+      "targets": [
+        {
+          "metric": "skill_shot_success_rate",
+          "description": "Skill shot success after ten tries",
+          "unit": "ratio",
+          "check": "playtest_log",
+          "min": 0.4,
+          "max": 0.6
+        }
+      ]
+    },
+    "PT13": {
+      "name": "Generous opening",
+      "targets": [
+        {
+          "metric": "time_to_first_reward",
+          "description": "Time to the first reward",
+          "unit": "seconds",
+          "check": "playtest_log",
+          "min": null,
+          "max": 5
+        },
+        {
+          "metric": "scoring_hits_first_30s",
+          "description": "Scoring hits in the first 30 s",
+          "unit": "count",
+          "check": "playtest_log",
+          "min": 5,
+          "max": null
+        }
+      ]
+    },
+    "PT14": {
+      "name": "Rising challenge",
+      "targets": [
+        {
+          "metric": "goal_success_trend",
+          "description": "Success rate of the current goal over a game",
+          "unit": "trend",
+          "check": "human_playtest",
+          "min": null,
+          "max": null,
+          "note": "Judge by eye: should fall steadily with no cliff."
+        }
+      ]
+    },
+    "PT15": {
+      "name": "Three-layer goals",
+      "targets": [
+        {
+          "metric": "active_main_goals",
+          "description": "Main tasks active at any moment",
+          "unit": "count",
+          "check": "simulation",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "metric": "active_side_goals",
+          "description": "Side tasks active at any moment",
+          "unit": "count",
+          "check": "simulation",
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    "PT16": {
+      "name": "Score and finish",
+      "targets": [
+        {
+          "metric": "score_chaser_share",
+          "description": "Players who mainly chase score",
+          "unit": "ratio",
+          "check": "playtest_log",
+          "min": 0.2,
+          "max": null
+        },
+        {
+          "metric": "completionist_share",
+          "description": "Players who mainly chase completion",
+          "unit": "ratio",
+          "check": "playtest_log",
+          "min": 0.2,
+          "max": null
+        }
+      ]
+    },
+    "PT17": {
+      "name": "Safe clock",
+      "targets": [
+        {
+          "metric": "timed_mission_completion_rate",
+          "description": "Timed missions completed",
+          "unit": "ratio",
+          "check": "playtest_log",
+          "min": 0.3,
+          "max": 0.6
+        }
+      ]
+    },
+    "PT18": {
+      "name": "Small and large payouts",
+      "targets": [
+        {
+          "metric": "small_reward_interval",
+          "description": "Time between small rewards",
+          "unit": "seconds",
+          "check": "playtest_log",
+          "min": null,
+          "max": 3
+        },
+        {
+          "metric": "large_reward_interval",
+          "description": "Time between large rewards",
+          "unit": "seconds",
+          "check": "playtest_log",
+          "min": 60,
+          "max": 90
+        }
+      ]
+    },
+    "PT19": {
+      "name": "Feedback ladder",
+      "targets": [
+        {
+          "metric": "feedback_ranking_accuracy",
+          "description": "Rewards put in the right order from feedback alone",
+          "unit": "ratio",
+          "check": "human_playtest",
+          "min": 0.8,
+          "max": null
+        }
+      ]
+    },
+    "PT20": {
+      "name": "One clear next shot",
+      "targets": [
+        {
+          "metric": "next_goal_identified_rate",
+          "description": "New players who can point to the current goal within 2 s",
+          "unit": "ratio",
+          "check": "human_playtest",
+          "min": 0.8,
+          "max": null
+        }
+      ]
+    },
+    "PT21": {
+      "name": "Toy as meter",
+      "targets": [
+        {
+          "metric": "toy_change_noticed_rate",
+          "description": "Players who notice the toy change unprompted",
+          "unit": "ratio",
+          "check": "human_playtest",
+          "min": 0.7,
+          "max": null
+        }
+      ]
+    },
+    "PT22": {
+      "name": "Theme in the physics",
+      "targets": [
+        {
+          "metric": "theme_described_rate",
+          "description": "Players who describe the theme from play alone",
+          "unit": "ratio",
+          "check": "human_playtest",
+          "min": 0.6,
+          "max": null
+        }
+      ]
+    },
+    "PT23": {
+      "name": "Theme as instructions",
+      "targets": [
+        {
+          "metric": "scoring_guessed_rate",
+          "description": "Players who guess the scoring before being told",
+          "unit": "ratio",
+          "check": "human_playtest",
+          "min": 0.5,
+          "max": null
+        }
+      ]
+    },
+    "PT24": {
+      "name": "Side room",
+      "targets": [
+        {
+          "metric": "side_room_dwell",
+          "description": "Time in the upper playfield per visit",
+          "unit": "seconds",
+          "check": "playtest_log",
+          "min": null,
+          "max": 20
+        },
+        {
+          "metric": "side_room_stuck_rate",
+          "description": "Players who say they felt stuck",
+          "unit": "ratio",
+          "check": "human_playtest",
+          "min": null,
+          "max": 0.15
+        }
+      ]
+    },
+    "PT25": {
+      "name": "Content for everyone",
+      "targets": [
+        {
+          "metric": "weakest_quarter_content_seen",
+          "description": "Content seen by the weakest quarter of players",
+          "unit": "ratio",
+          "check": "playtest_log",
+          "min": 0.5,
+          "max": null
+        }
+      ]
+    },
+    "PT26": {
+      "name": "Speed ceiling",
+      "targets": [
+        {
+          "metric": "top_to_flipper_time",
+          "description": "Time from the top of the table to the flippers",
+          "unit": "seconds",
+          "check": "simulation",
+          "min": 1,
+          "max": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+ID,Component,What it does,Strengthens,Risk,On a phone (inferred),Claims
+CO01,Main flippers,"Player-controlled launch, catch and save","Control, aiming",Too far apart or too weak feels unfair,Keep clear of thumbs; make touch zones far larger than the flippers,"CL02, CL22, CL23"
+CO02,Upper flipper,Opens angles the bottom pair cannot reach,"Variety, depth",Splits attention; takes space,"Decide early: same touch side as the lower flipper, or its own zone","CL24, CL26"
+CO03,Plunger / launch lane,Starts the ball with variable force,"Anticipation, skill shot",Dull if strength never matters,Drag and release replaces the spring; add haptics,CL38
+CO04,Inlanes,Feed the ball to a flipper under control,"Control, recovery",Too generous removes tension,Show the feed clearly at small size,CL31
+CO05,Outlanes,Drain the ball at the sides,Tension,Uncontestable drains feel like cheating,"Nudge is weak on a phone, so offer an earned guard","CL36, CL37"
+CO06,Outlane guard / kickback,Returns a ball that would have drained,"Fairness, reward",Always on removes risk,Needs an obvious lit or unlit state,CL37
+CO07,Centre drain,Ends the ball between the flippers,Stakes,Frequent straight-down drains feel random,Consider a short ball-save after launch,"CL34, CL36"
+CO08,Slingshots,Kick the ball sideways above the flippers,"Chaos, surprise",Can throw the ball straight into an outlane,Tune kick strength to the shorter screen,CL35
+CO09,Ramp,"Lifts and redirects the ball, then feeds it back","Flow, accuracy payoff",Clunky when a weak shot rolls back,Must not hide the ball; fade it or keep it see-through,"CL06, CL19"
+CO10,Orbit,Carries the ball round the back of the table,"Flow, spectacle",Exit can shoot down the middle,Follow the ball or show the full table,"CL19, CL20"
+CO11,Pop bumpers,Bounce the ball rapidly and score,"Chaos, scoring bursts",Long spells with no control,Strong case for haptics; cap the dwell time,"CL18, CL42"
+CO12,Standing targets,Register a direct hit,"Aim, progress",Rebound may fire back at the player,Enlarge relative to real tables,CL63
+CO13,Drop targets,Fall when hit; a bank can be cleared,Visible progress,Table empties if resets are slow,State reads well at small size,CL10
+CO14,Spinner,Rotates and scores as the ball passes,"Feel, speed payoff",Weak if sound is off,Pair with haptics,CL21
+CO15,Rollover lanes,Light or sound as the ball crosses,"Completion, guidance",Easily ignored,Needs high contrast,CL55
+CO16,Scoop / saucer,"Holds the ball, then ejects it","Pause, story beat",Breaks flow if overused,Good moment to explain the next goal,"CL30, CL61"
+CO17,Magnet,"Stops, grabs or bends the ball","Surprise, pacing",Feels rigged without a warning,"Cheap to do in software, so ration it",CL30
+CO18,Upper playfield,Small separate play area,"Variety, softer failure",Cuts the player off from the main table,May need a camera move on a phone,"CL40, CL41"
+CO19,Toy / character,Gives the player something to hit and react to,"Theme, identity","Decoration only, if it has no rules",Can animate freely with no hardware cost,"CL56, CL65"
+CO20,Multiball,Puts several balls in play,"Climax, chaos",Unreadable on a small screen,Test two balls before three,CL48
+CO21,"Lights, sound and display","Signal state, reward and next goal","Feedback, guidance",Clutter hides the ball,"Must work muted, since many play that way","CL08, CL70, CL71"

@@ -1,0 +1,14 @@
+ID,Gap,What is missing,Priority,How to fill it
+GA01,Shot geometry,"No source gives flipper length, gap, angles, slope or ramp width",High,Measure published playfield scans; check homebrew design guides
+GA02,Phone screens,All five deal mainly with physical machines,High,"Test portrait layouts, camera movement and ball size on real devices"
+GA03,Touch flippers,"Thumb cover, latency and missing button feel are not discussed",High,Prototype touch zones and measure input delay first
+GA04,Numbers,No source gives a target rate or time,High,Treat every starting guess as a placeholder until playtested
+GA05,Evidence from players,"Claims rest on criticism and expert opinion, not controlled tests",High,Log your own playtests; search for player-experience studies
+GA06,Nudging,"Barely covered, though it is how players contest drains",Medium,"Decide on tilt, swipe or none before tuning outlanes"
+GA07,Ball physics,"Spin, friction and bounce are skipped; one source says rotation does not matter",Medium,Tune by feel against a real or simulated table
+GA08,Session length,Coin-op difficulty was built to end games; a phone game has no such need,Medium,"Set a target game length, then tune drains to it"
+GA09,Money and retention,"Sources cover coin drop, not mobile business models",Medium,Keep separate from table rules so it does not bend fairness
+GA10,"Slingshots, scoops, magnets","Mentioned briefly, with little on placement",Medium,Study where they sit on well-liked tables
+GA11,Multiball,"Little on when to start it, how many balls, or how to end it",Medium,Compare rule sheets of popular tables
+GA12,Variety across a set of tables,"Sources judge single tables, never a collection",Medium,Use the Suits column to spread patterns between tables
+GA13,Accessibility,"No mention of colour blindness, flashing light or motor needs",High,Follow mobile accessibility guidance; offer reduced flashing
