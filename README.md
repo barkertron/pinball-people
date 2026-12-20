@@ -6,7 +6,7 @@ This is an in-development pinball game with a meta layer, where the ball is repl
 
 There are several aspects to the game:
 
-### Pinball
+### Pinball
 
 This is the main part of the game. It should be an enjoyable pinball game in its own right. The core difference is that the ball is replaced by a simple ragdoll stick man or woman. There will be a number of predefined characters that you can play with, all with slightly different characteristics, sound effects and simple text dialogue.
 
