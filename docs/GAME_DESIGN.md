@@ -78,7 +78,7 @@ One Table, Dave as the only Contestant, and one simple Downtime screen. It tests
 
 To settle in a later round of work:
 
-- **Table design**: the Table needs a fuller layout. On tall screens there is open space between the bumpers and the slingshots that may need more Table elements.
+- **Table design**: four prototype Tables (Beginner, Flow, Chaotic, Brutal) sit beside the first one, chosen from a picker. Each is built round one kind of table from the pattern library. Round 1 playtests (`docs/pinball/playtests/round-1.md`) decide which direction to take further.
 - **Table size**: the Table fills the screen height and stays fully visible. Still to decide: is that enough, or do we want a zoomed camera that follows the Contestant, as in Pinball Deluxe?
 - **Economy numbers**: the damage rate and the prices of beer and patching up are first guesses.
 - **Downtime chatter**: Dave still speaks on the Downtime screen. Remove that if it is also too much.

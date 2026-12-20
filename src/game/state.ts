@@ -7,7 +7,9 @@ export interface Save
     health: number;
     mood: number;
     scrip: number;
-    highScore: number;
+    highScore: number;                           // the Original Table's, from before there were others
+    highScores: Record<string, number>;
+    lastTable: string;
 }
 
 export const PATCH = { cost: 2, health: 25 };
@@ -21,9 +23,11 @@ const clamp = (v: number) => Math.max(0, Math.min(100, v));
 
 function load (): Save
 {
-    const fresh: Save = { health: 100, mood: 80, scrip: 0, highScore: 0 };
+    const fresh: Save = { health: 100, mood: 80, scrip: 0, highScore: 0, highScores: {}, lastTable: 'original' };
     try {
-        return { ...fresh, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+        const loaded: Save = { ...fresh, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+        loaded.highScores = { original: loaded.highScore, ...loaded.highScores };
+        return loaded;
     } catch {
         return fresh;
     }
@@ -49,16 +53,19 @@ export function hurt (amount: number)
 export const scoreMultiplier = () => 0.5 + save.mood / 200;
 
 // Ends a Game: pays out Scrip, then Mood falls and Dave recovers a little.
-export function endGame (points: number)
+export const highScore = (table: string) => save.highScores[table] ?? 0;
+
+export function endGame (points: number, table: string)
 {
     const scrip = Math.floor(points / POINTS_PER_SCRIP);
-    const record = points > save.highScore;
+    const record = points > highScore(table);
     save.scrip += scrip;
-    save.highScore = Math.max(save.highScore, points);
+    save.highScores[table] = Math.max(highScore(table), points);
+    if (table === 'original') save.highScore = save.highScores[table];
     save.mood = clamp(save.mood - MOOD_PER_GAME + RECOVERY);
     save.health = clamp(save.health + RECOVERY);
     persist();
-    return { points, scrip, record };
+    return { points, scrip, record, table };
 }
 
 export function patchUp (): boolean

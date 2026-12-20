@@ -1,12 +1,13 @@
 import { Scene, GameObjects } from 'phaser';
 import { DAVE, pick } from '../dave';
 import { Ragdoll } from '../ragdoll';
-import { BEER, PATCH, buyBeer, patchUp, save } from '../state';
+import { BEER, PATCH, buyBeer, highScore, patchUp, save } from '../state';
+import { tableById } from '../tables';
 import { layout } from '../util/layout';
 import { GAME_HEIGHT } from '../config';
 import { playSfx } from '../util/audio';
 
-interface Result { points: number; scrip: number; record: boolean }
+interface Result { points: number; scrip: number; record: boolean; table: string }
 
 // Looking after Dave between Games.
 export class Downtime extends Scene
@@ -34,7 +35,7 @@ export class Downtime extends Scene
 
         text(80, 'DOWNTIME', 52);
         text(170, `${result.points.toLocaleString('en-GB')} points  →  ${result.scrip} Scrip`, 32);
-        text(220, result.record ? 'New high score!' : `High score ${save.highScore.toLocaleString('en-GB')}`, 24);
+        text(220, `${tableById(result.table).name}: ` + (result.record ? 'new high score!' : `high score ${highScore(result.table).toLocaleString('en-GB')}`), 24);
 
         this.ragdoll = new Ragdoll();
         this.ragdoll.reset(cx, 430);
@@ -53,7 +54,7 @@ export class Downtime extends Scene
         this.button(1070, () => `Buy a beer: ${BEER.cost} Scrip`, () => save.scrip >= BEER.cost && save.mood < 100, () => {
             if (buyBeer()) this.react(DAVE.beer);
         });
-        this.button(1190, () => 'Back on the Table', () => true, () => this.scene.start('Game'), 0xff004d);
+        this.button(1190, () => 'Pick a Table', () => true, () => this.scene.start('Tables'), 0xff004d);
 
         const mood = save.health < 45 ? DAVE.sore : save.mood < 45 ? DAVE.sad : DAVE.fine;
         this.say(pick(save.scrip < PATCH.cost ? DAVE.broke : mood));

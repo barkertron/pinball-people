@@ -11,6 +11,7 @@ Rules for what makes a table fun, with the evidence behind them. These files are
 | `claims.csv` | CL | The evidence: source, kind and trust rating |
 | `gaps.csv` | GA | What the sources do not cover |
 | `sources.csv` | | Where the claims came from |
+| `playtests/` | | One checklist per round of prototype Tables, with results |
 
 ## How the files link
 
