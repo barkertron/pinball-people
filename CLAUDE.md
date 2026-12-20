@@ -10,7 +10,7 @@ This repo's game is Pinball People. Before working on it, read `docs/GAME_DESIGN
 2. Build the game in `src/game/scenes`, replacing the tap-to-score demo in `Game.ts`. Keep mechanics simple but fun; design for portrait phones.
 3. Run `pnpm build` (typecheck + production build). It must pass cleanly before any push.
 4. Commit and push the feature branch to origin without asking. This is standing authorisation, for non-main branches only.
-5. Report the expected Netlify branch-deploy URL (`https://<branch>--<site>.netlify.app`) and how to play.
+5. Report the Netlify deploy preview URL for the PR, `https://deploy-preview-<PR number>--pinball-people.netlify.app/`, and how to play.
 
 ## Conventions
 
