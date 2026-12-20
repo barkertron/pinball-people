@@ -73,3 +73,12 @@ One Table, Dave as the only Contestant, and one simple Downtime screen. It tests
 **Left out**: Trust, other Contestants, Secret Worlds, upgrades and audio files. Sound calls still go in, ready for real files.
 
 **Success**: on a phone, you can hit a target you're aiming at more often than not, and you want another Game after Downtime. If aiming fails, revisit the ragdoll physics before adding anything else.
+
+## Open items
+
+To settle in a later round of work:
+
+- **Table design**: the Table needs a fuller layout. On tall screens there is open space between the bumpers and the slingshots that may need more Table elements.
+- **Table size**: the Table fills the screen height and stays fully visible. Still to decide: is that enough, or do we want a zoomed camera that follows the Contestant, as in Pinball Deluxe?
+- **Economy numbers**: the damage rate and the prices of beer and patching up are first guesses.
+- **Downtime chatter**: Dave still speaks on the Downtime screen. Remove that if it is also too much.
