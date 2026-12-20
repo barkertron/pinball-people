@@ -1,0 +1,75 @@
+ID,Claim,Topic,Source,Kind,Trust,Examples and notes
+CL01,Experts anticipate the ball; it travels too quickly for pure reaction,Skill,DeLeon,Argument,Medium,"Credited to Polin and Rain, 1979"
+CL02,Tap versus firm press gives the player variable flipper power,Controls,DeLeon,Observation,High,"Cites Swink, 2009"
+CL03,Blending skill with luck keeps players feeling responsible without letting experts always win,Chance,DeLeon,Argument,Medium,Bagatelle
+CL04,"Few inputs mean few illegal moves, so rules can be picked up by experiment",Controls,DeLeon,Argument,Medium,"Cites Liebe, 2008"
+CL05,Rewards should grow with progress so the player feels heroic,Reward,DeLeon,Designer opinion,Medium,Credited to George Gomez
+CL06,"A miss should still lead somewhere useful, such as a ramp or a second target bank",Misses,DeLeon,Designer opinion,High,Credited to Pat Lawlor
+CL07,Dense targets at the start make a total miss unlikely,Difficulty,DeLeon,Observation,Medium,"Arcade games: Space Invaders, Centipede"
+CL08,"Light, sound and animation are the player's proof of achievement",Feedback,DeLeon,Argument,Medium,
+CL09,"Good play buys more play: extra balls, credits or lives",Reward,DeLeon,Observation,High,
+CL10,Challenge climbs as easy targets are used up,Difficulty,DeLeon,Argument,Medium,
+CL11,High scores let everyone win to some degree even though every game ends in a loss,Goals,DeLeon,Argument,Medium,
+CL12,A familiar theme can explain scoring without instructions,Theme,DeLeon,Argument,Medium,"Play-Boy (cards), Bolo (bowling)"
+CL13,Loosely fitted fictional themes look distinctive but explain the scoring less,Theme,DeLeon,Argument,Medium,
+CL14,A story can be the core playfield feature,Theme,DeLeon,Designer opinion,Medium,High Speed; credited to Lawlor
+CL15,Coin-op difficulty was shaped by the need to end games and earn the next coin,Business,DeLeon,Argument,Medium,
+CL16,Most modern tables share one set of features in roughly the same places,Layout,Gamer_152,Observation,High,
+CL17,Communities judge a table by the shots it offers,Shots,Gamer_152,Argument,Medium,
+CL18,Parts matter to the ball through two things: its speed and its direction,Ball,Gamer_152,Argument,Medium,"Ignores spin, which real balls do have"
+CL19,Lane and ramp exits decide where the ball heads next,Ball,Gamer_152,Observation,High,
+CL20,"Orbits give a longer, showier route than a straight lane",Ball,Gamer_152,Argument,Medium,
+CL21,Visible and audible reactions convey force and make the player feel effective,Feedback,Gamer_152,Argument,Medium,
+CL22,Flippers just above the drain let players save the ball; older tables without this felt unfair,Layout,Gamer_152,Argument,Medium,Fire Mountain
+CL23,"Paired, angled flippers between them reach the whole table",Layout,Gamer_152,Observation,High,Jet Spin
+CL24,"More flippers mean more to track, though they can also make play easier",Difficulty,Gamer_152,Argument,Low,"Red and Ted's Road Show, Jungle Queen"
+CL25,Shorter flippers narrow both the timing window and the choice of angles,Difficulty,Gamer_152,Observation,High,
+CL26,Upper flippers open shots the bottom pair cannot make,Shots,Gamer_152,Observation,High,
+CL27,An open middle keeps long shots alive; clutter there cuts them short,Layout,Gamer_152,Argument,High,Pinball (NES) as the bad case
+CL28,Regular returns to the flippers keep the player in charge,Control,Gamer_152,Argument,High,
+CL29,Flow tables keep the ball moving nearly all the time,Pacing,Gamer_152,Observation,High,"The Getaway: High Speed II, Demolition Man"
+CL30,Stop-and-go tables use holds and bumper clusters to make peaks and lulls,Pacing,Gamer_152,Observation,High,"Indiana Jones, Who Dunnit"
+CL31,An inlane feed sets up a controlled shot or a catch,Control,Gamer_152,Observation,High,"Pulp Fiction, Jaws (Pinball FX3)"
+CL32,"Fan layouts spread shots out from the flippers, with some harder to reach",Shots,Gamer_152,Observation,High,"Terminator 2, Attack from Mars"
+CL33,Bad positions feel fair when they follow a failed reasonable task or a chosen risk,Tension,Gamer_152,Argument,High,
+CL34,"Control demands getting close to failure, because the flippers sit by the drain",Tension,Gamer_152,Argument,Medium,
+CL35,Triangular rebounds above the flippers throw the ball unpredictably,Chance,Gamer_152,Observation,High,These are usually called slingshots
+CL36,Outlane and centre drains the player cannot contest can feel like cheating,Fairness,Gamer_152,Argument,High,
+CL37,"Outlanes push players to nudge, or to earn a guard",Fairness,Gamer_152,Argument,Medium,
+CL38,"The plunger makes each launch an active, tactile moment",Feel,Gamer_152,Argument,Medium,
+CL39,Luck that varies from game to game invites another go,Replay,Gamer_152,Argument,Medium,
+CL40,Upper playfields soften failure: losing the ball there costs only that area,Fairness,Gamer_152,Argument,Medium,"The Shadow, Flash Gordon"
+CL41,Upper playfields divide players because the trapped ball cannot reach most of the table,Layout,Gamer_152,Argument,Medium,"The Shadow, Flash Gordon"
+CL42,Clustered bumpers build scoring chains; a lone one scatters the ball,Reward,Gamer_152,Observation,High,
+CL43,Escalating values and multipliers hold interest,Reward,Gamer_152,Argument,Medium,"AC/DC, Fish Tales, Bumper"
+CL44,Mixing small payouts with rare large ones keeps rewards fresh,Reward,Gamer_152,Argument,Medium,
+CL45,"Missions link separate parts and reward planned, accurate shots",Goals,Gamer_152,Argument,High,
+CL46,Offer open-ended and finishable goals together,Goals,Gamer_152,Argument,High,
+CL47,A timed mission adds tension without costing a ball,Tension,Gamer_152,Argument,High,
+CL48,Mechanics can act out the theme,Theme,Gamer_152,Argument,High,"Circus (juggling multiball), Combat (flight-path rails), Total Nuclear Annihilation"
+CL49,The cabinet works like a poster: it sells the theme before play starts,Theme,Krummenacher,Argument,Medium,Indiana Jones
+CL50,"Goals sit in three layers: main task, side tasks, and hooks that keep people playing",Goals,Krummenacher,Argument,Medium,Author calls it a first proposal
+CL51,"The ball's path decides which story moments a player meets, so some are missed",Story,Krummenacher,Argument,Medium,
+CL52,Several task strands can be in progress while one is in focus,Goals,Krummenacher,Argument,Medium,
+CL53,Weaker players never see later content,Difficulty,Krummenacher,Argument,High,
+CL54,"The main task is set up first, with side tasks converging on it",Goals,Krummenacher,Observation,Medium,Modern machines
+CL55,"Tasks may be announced by voice, light or screen, or discovered by accident",Guidance,Krummenacher,Observation,High,
+CL56,A toy can be both the target and the progress meter,Feedback,Krummenacher,Observation,High,The Machine: Bride of Pin-Bot
+CL57,The story falls apart when the table breaks its own world's logic,Story,Krummenacher,Argument,Medium,
+CL58,Score doubles as a sign of story progress,Feedback,Krummenacher,Argument,Medium,
+CL59,Having something at stake makes each game matter more,Tension,Krummenacher,Argument,Medium,Coin payment
+CL60,Middle shots suit beginners,Difficulty,Lawlor,Designer opinion,High,
+CL61,Mix shots that stop the ball with shots that return it smoothly,Pacing,Lawlor,Designer opinion,High,
+CL62,Very fast tables shut beginners out,Difficulty,Lawlor,Designer opinion,High,
+CL63,"Judge a shot by its miss too: is it clunky, or does it fire back at the player?",Misses,Lawlor,Designer opinion,High,
+CL64,Each shot should belong to the theme rather than merely exist,Theme,Lawlor,Designer opinion,High,Posed as a question
+CL65,A physical opponent that taunts and can be hit can carry a whole game,Theme,Lawlor,Designer opinion,High,FunHouse (Rudy)
+CL66,One designer should set the tone and the basis of the rules,Process,Lawlor,Designer opinion,Medium,
+CL67,"Designers chase different feels, usually the ones they enjoy themselves",Process,Lawlor,Designer opinion,Medium,
+CL68,Sensory overload is deliberate and part of the appeal,Feedback,Edler,Argument,Low,No player data offered
+CL69,Players need a mental map of where targets and events are,Guidance,Edler,Argument,Medium,
+CL70,"Colour sets the mood, and contrast picks out key objects",Guidance,Edler,Argument,Medium,"Central Park, AC/DC, Star Trek"
+CL71,Light and sound tied to the ball may distract and so raise difficulty,Difficulty,Edler,Speculative,Low,Author says evidence is lacking
+CL72,Detailed art rewards repeated looking,Theme,Edler,Argument,Low,Cites Rossignoli; Ciuffo
+CL73,Generic themes leave more to the imagination than licensed ones,Theme,Edler,Argument,Low,Space tables
+CL74,"Audio can carry the theme, or be used to unsettle the player",Feedback,Edler,Argument,Medium,"Gorgar, FunHouse"

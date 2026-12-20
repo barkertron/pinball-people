@@ -1,0 +1,12 @@
+ID,Goal,What the player feels,How to measure it,Claims
+GO01,Control,I decide where the ball goes,Flipper touches per ball; share of shots taken from a catch or inlane feed,"CL02, CL28, CL31"
+GO02,Near miss,"I almost had it, and still got something",Share of missed shots that score or reach a useful place,"CL06, CL63"
+GO03,Tension,I could lose this at any moment,Close saves per ball; time spent near the drain,"CL34, CL47"
+GO04,Fairness,That drain was my fault,Share of drains with no flipper chance in the last seconds,"CL33, CL36"
+GO05,Mastery,I am better than I was yesterday,Shot accuracy by session; score trend,"CL01, CL17"
+GO06,Surprise,I did not see that coming,Variation in ball path from the same shot,"CL03, CL39"
+GO07,Spectacle,The table is celebrating me,"Reward size against feedback strength, checked by eye","CL05, CL08, CL21"
+GO08,Rhythm,"It builds, lets me breathe, then builds again",Length and spacing of ball holds,"CL29, CL30, CL61"
+GO09,Purpose,I know what I am trying to do next,Share of new players who can name the current goal,"CL45, CL55, CL69"
+GO10,Immersion,"This is a place, not a diagram",Playtest question: what is this table about?,"CL48, CL57, CL64"
+GO11,Replay pull,One more go,Share of games restarted straight away,"CL11, CL39, CL46"
